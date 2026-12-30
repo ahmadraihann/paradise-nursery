@@ -3,6 +3,9 @@
 A React front-end shopping application for **Paradise Nursery**, where users can
 browse a variety of houseplants and add them to a shopping cart.
 
+- **Live demo (GitHub Pages):** https://ahmadraihann.github.io/paradise-nursery/
+- **Repository:** https://github.com/ahmadraihann/paradise-nursery
+
 ## Features
 
 - **Landing page** with a background image, company description, company name, and a

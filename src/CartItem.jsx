@@ -6,9 +6,8 @@ import {
   selectCartItems,
   selectCartCount,
   selectCartTotal,
-  increment,
-  decrement,
-  remove,
+  removeItem,
+  updateQuantity,
 } from './CartSlice.jsx';
 
 export default function CartItem() {
@@ -41,12 +40,12 @@ export default function CartItem() {
                   <p className="unit-price">Unit Price: ${item.price}</p>
                   <p className="subtotal">Subtotal: ${item.price * item.quantity}</p>
                   <div className="qty-controls">
-                    <button className="qty-btn" onClick={() => dispatch(decrement(item.id))}>−</button>
+                    <button className="qty-btn" onClick={() => dispatch(updateQuantity({ id: item.id, quantity: item.quantity - 1 }))}>−</button>
                     <span className="qty-value">{item.quantity}</span>
-                    <button className="qty-btn" onClick={() => dispatch(increment(item.id))}>+</button>
+                    <button className="qty-btn" onClick={() => dispatch(updateQuantity({ id: item.id, quantity: item.quantity + 1 }))}>+</button>
                   </div>
                 </div>
-                <button className="delete-btn" onClick={() => dispatch(remove(item.id))}>Delete</button>
+                <button className="delete-btn" onClick={() => dispatch(removeItem(item.id))}>Delete</button>
               </div>
             ))}
           </div>

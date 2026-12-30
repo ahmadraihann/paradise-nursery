@@ -1,6 +1,6 @@
 import { useSelector, useDispatch } from 'react-redux';
 import { plants, categories } from './plants.js';
-import { addToCart, selectCartItems } from './CartSlice.jsx';
+import { addItem, selectCartItems } from './CartSlice.jsx';
 import Header from './Header.jsx';
 
 export default function ProductList() {
@@ -30,7 +30,7 @@ export default function ProductList() {
                       <button
                         className="add-btn"
                         disabled={inCart.has(plant.id)}
-                        onClick={() => dispatch(addToCart(plant))}
+                        onClick={() => dispatch(addItem(plant))}
                       >
                         {inCart.has(plant.id) ? 'Added to Cart' : 'Add to Cart'}
                       </button>

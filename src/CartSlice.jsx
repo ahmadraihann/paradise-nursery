@@ -8,11 +8,11 @@ export const cartSlice = createSlice({
   name: 'cart',
   initialState,
   reducers: {
-    addToCart: (state, action) => {
+    addItem: (state, action) => {
       const plant = action.payload;
       const existing = state.items[plant.id];
       if (existing) {
-        state.items[plant.id] = { ...existing, quantity: existing.quantity + 1 };
+        existing.quantity += 1;
       } else {
         state.items[plant.id] = {
           id: plant.id,
@@ -23,24 +23,23 @@ export const cartSlice = createSlice({
         };
       }
     },
-    increment: (state, action) => {
-      const item = state.items[action.payload];
-      if (item) item.quantity += 1;
-    },
-    decrement: (state, action) => {
-      const item = state.items[action.payload];
-      if (item) {
-        item.quantity -= 1;
-        if (item.quantity <= 0) delete state.items[action.payload];
-      }
-    },
-    remove: (state, action) => {
+    removeItem: (state, action) => {
       delete state.items[action.payload];
+    },
+    updateQuantity: (state, action) => {
+      const { id, quantity } = action.payload;
+      const item = state.items[id];
+      if (!item) return;
+      if (quantity <= 0) {
+        delete state.items[id];
+      } else {
+        item.quantity = quantity;
+      }
     },
   },
 });
 
-export const { addToCart, increment, decrement, remove } = cartSlice.actions;
+export const { addItem, removeItem, updateQuantity } = cartSlice.actions;
 
 export const selectCartItems = (state) => Object.values(state.cart.items);
 
