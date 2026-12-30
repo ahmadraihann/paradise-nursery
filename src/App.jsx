@@ -8,7 +8,7 @@ function LandingPage() {
   return (
     <div className="landing">
       <div className="landing-overlay">
-        <h1 className="landing-title">Paradise Nursery</h1>
+        <h1 className="landing-title">Welcome to Paradise Nursery</h1>
         <AboutUs />
         <Link to="/products" className="get-started">Get Started</Link>
       </div>
